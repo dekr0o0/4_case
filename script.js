@@ -22,6 +22,10 @@ function division(first, second) {
   return first / second;
 }
 
+function isNumeric(value) {
+  return /^[-+]?(?:\d+|\d*[.,]\d+)(?:[eE][-+]?\d+)?$/.test(value.trim());
+}
+
 document.querySelectorAll("[data-operation]").forEach((button) => {
   button.addEventListener("click", () => {
     const firstValue = firstNumber.value.trim();
@@ -32,8 +36,13 @@ document.querySelectorAll("[data-operation]").forEach((button) => {
       return;
     }
 
-    const first = Number(firstValue);
-    const second = Number(secondValue);
+    if (!isNumeric(firstValue) || !isNumeric(secondValue)) {
+      showError("Введите цифры, а не текст");
+      return;
+    }
+
+    const first = Number(firstValue.replace(",", "."));
+    const second = Number(secondValue.replace(",", "."));
     const operation = button.dataset.operation;
 
     if (!Number.isFinite(first) || !Number.isFinite(second)) {
