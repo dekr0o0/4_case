@@ -2,6 +2,26 @@ const firstNumber = document.querySelector("#first-number");
 const secondNumber = document.querySelector("#second-number");
 const result = document.querySelector("#result");
 
+function sum(first, second) {
+  return first + second;
+}
+
+function difference(first, second) {
+  return first - second;
+}
+
+function product(first, second) {
+  return first * second;
+}
+
+function division(first, second) {
+  if (second === 0) {
+    throw new Error("На ноль делить нельзя");
+  }
+
+  return first / second;
+}
+
 document.querySelectorAll("[data-operation]").forEach((button) => {
   button.addEventListener("click", () => {
     const firstValue = firstNumber.value.trim();
@@ -21,25 +41,20 @@ document.querySelectorAll("[data-operation]").forEach((button) => {
       return;
     }
 
-    if (operation === "/" && second === 0) {
-      showError("На ноль делить нельзя");
-      return;
-    }
+    const operations = {
+      "+": sum,
+      "-": difference,
+      "*": product,
+      "/": division,
+    };
 
     let answer;
-    switch (operation) {
-      case "+":
-        answer = first + second;
-        break;
-      case "-":
-        answer = first - second;
-        break;
-      case "*":
-        answer = first * second;
-        break;
-      case "/":
-        answer = first / second;
-        break;
+
+    try {
+      answer = operations[operation](first, second);
+    } catch (error) {
+      showError(error.message);
+      return;
     }
 
     const formattedAnswer = Number.isInteger(answer)
